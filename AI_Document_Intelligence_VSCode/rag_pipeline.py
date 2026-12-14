@@ -6,8 +6,6 @@ import chromadb
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
-# A small, freely available sentence-transformer model.
-# The first run downloads the model and may take a few minutes.
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 _model = None
@@ -56,7 +54,6 @@ def build_index(pdf_bytes):
     model = get_embedding_model()
     embeddings = model.encode(chunks).tolist()
 
-    # In-memory database: it resets when the app/server restarts.
     client = chromadb.Client()
     collection_name = "documents_" + uuid.uuid4().hex[:12]
     collection = client.create_collection(name=collection_name)
@@ -85,7 +82,6 @@ def answer_question(collection, question):
 
     context = "\n\n".join(sources)
 
-    # Optional LLM connection. Add GROQ_API_KEY to your .env file.
     api_key = os.getenv("GROQ_API_KEY")
     if api_key:
         try:
@@ -118,7 +114,6 @@ def answer_question(collection, question):
                 sources
             )
 
-    # Fallback when no API key is configured: show retrieved context.
     return (
         "No GROQ_API_KEY is configured, so the app is showing the most relevant "
         "text found in your document instead of an LLM-generated answer:\n\n" + context,
