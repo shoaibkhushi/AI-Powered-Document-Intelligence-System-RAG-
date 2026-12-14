@@ -41,5 +41,3 @@ A beginner-friendly Retrieval-Augmented Generation (RAG) project. Upload a PDF, 
 - The no-key fallback is retrieval, not a generated LLM answer. Configure Groq to complete the generation part of RAG.
 - Check answers against the uploaded document. The system should not invent unsupported information.
 
-## 10. GitHub submission
-
