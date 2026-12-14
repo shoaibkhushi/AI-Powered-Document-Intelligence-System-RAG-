@@ -43,9 +43,3 @@ A beginner-friendly Retrieval-Augmented Generation (RAG) project. Upload a PDF, 
 
 ## 10. GitHub submission
 
-Before pushing:
-```bash
-git init
-git add .
-git commit -m "Build AI document intelligence RAG app"
-```
